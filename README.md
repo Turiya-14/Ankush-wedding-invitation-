@@ -103,8 +103,20 @@ Set `"rsvp": { "enabled": false, … }`. The RSVP section and its bottom-bar but
 
 ### Cloudflare Pages (used for this site)
 
-1. Workers & Pages → Create → Pages → **Import an existing Git repository** → pick this repo. Framework preset **None**, build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION` = `22`. Every push to `main` then redeploys.
-2. **Custom subdomain:** the project's **Custom domains** tab → add `ankush-akanksha.vivahsandesh.com` first. The DNS for vivahsandesh.com is on the web host (nameservers `ns1/ns2.bh-74.webhostbox.net`), so then add a **CNAME** there (cPanel → Zone Editor): name `ankush-akanksha`, target `<project>.pages.dev`. If the domain's DNS is ever moved to Cloudflare, step 2 becomes one click. HTTPS is automatic.
+The site is the Pages project **`ankush-akanksha`** (`https://ankush-akanksha.pages.dev`). It is uploaded from this computer, not built from GitHub, so a push to GitHub does **not** change the live site. To publish a change:
+
+```
+npm run deploy
+```
+
+This builds and uploads `dist/` with Wrangler (the first time it opens a browser window to log in to Cloudflare). If the Cloudflare login has access to more than one account, set `CLOUDFLARE_ACCOUNT_ID` first. `public/_headers` sets the cache rules (hashed `/assets/*` for a year, photos and music for a day).
+
+**Custom subdomain:**
+
+1. Cloudflare: Workers & Pages → `ankush-akanksha` → **Custom domains** → **Set up a custom domain** → `ankush-akanksha.vivahsandesh.com`.
+2. The DNS for vivahsandesh.com is on the web host (nameservers `ns1/ns2.bh-74.webhostbox.net`, not Hostinger's and not Cloudflare's). In its cPanel → **Zone Editor**, add a **CNAME**: name `ankush-akanksha`, target `ankush-akanksha.pages.dev`. No A record is needed. Cloudflare then shows the domain as Active and issues HTTPS on its own (usually within 5–30 minutes).
+
+If the domain's DNS is ever moved to Cloudflare, step 2 becomes one click.
 
 ### Vercel
 
