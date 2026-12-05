@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vercel
+.netlify
+
+# kept on this computer only: originals taken off the site (cards with a phone number, removed photos)
+source-assets/
+# local editor/app settings
+.claude/

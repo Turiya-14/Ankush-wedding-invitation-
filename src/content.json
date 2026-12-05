@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "siteTitle": "Ankush & Akanksha · Wedding Invitation",
+    "description": "॥ शुभविवाह ॥ अंकुश व आकांक्षा · Thursday, 10 December 2026 · Upasana Lawns, Pimpalas (Ramache), Niphad",
+    "ogImage": "/og.jpg",
+    "themeColor": "#5A0F1E",
+    "defaultLang": "mr",
+    "siteUrl": "https://ankush.vivahsandesh.com"
+  },
+
+  "couple": {
+    "groom": { "en": "Ankush", "mr": "अंकुश", "fullEn": "Ankush", "fullMr": "चि. अंकुश" },
+    "bride": { "en": "Akanksha", "mr": "आकांक्षा", "fullEn": "Akanksha", "fullMr": "चि. सौ. कां. आकांक्षा" },
+    "monogram": "A A",
+    "city": { "en": "Niphad, Nashik", "mr": "निफाड, नाशिक" }
+  },
+
+  "families": {
+    "groomParents": { "en": "Mrs. Mangal & Mr. Balasaheb Sajan Kasar", "mr": "सौ. मंगल व श्री. बाळासाहेब सजन कासार" },
+    "groomPlace": { "en": "Shevge Darna", "mr": "शेवगेदारणा" },
+    "brideParents": { "en": "Mrs. Vaishali & Mr. Sanjay Namdev Holkar", "mr": "सौ. वैशाली व श्री. संजय नामदेव होळकर" },
+    "bridePlace": { "en": "Lasalgaon", "mr": "लासलगांव" },
+    "blessingLine": { "en": "With the blessings of our elders", "mr": "ज्येष्ठांच्या आशीर्वादाने" }
+  },
+
+  "invitation": {
+    "invocation": "॥ श्री गणेशाय नमः ॥",
+    "heading": { "en": "Shubh Vivah", "mr": "शुभविवाह" },
+    "body": {
+      "en": "With joy, we invite you and your family to the wedding of our children. Please join us and bless the couple as they begin their life together.",
+      "mr": "आमच्या या शुभमंगल प्रसंगी आपण सहकुटुंब सहपरिवार उपस्थित राहून वधू-वरांस शुभाशीर्वाद द्यावेत, ही नम्र विनंती."
+    }
+  },
+
+  "wedding": {
+    "dateISO": "2026-12-10T12:36:00+05:30",
+    "muhurat": { "en": "Muhurat · 12:36 PM", "mr": "शुभमुहूर्त · दुपारी १२:३६ वा." },
+    "displayDate": { "en": "10 · 12 · 2026", "mr": "१० · १२ · २०२६" }
+  },
+
+  "events": [
+    {
+      "id": "mehndi",
+      "name": { "en": "Mehndi", "mr": "मेहंदी" },
+      "icon": "mehndi",
+      "startISO": "2026-12-08T16:00:00+05:30",
+      "endISO": "2026-12-08T20:00:00+05:30",
+      "venue": { "en": "Kasar family home", "mr": "कासार परिवाराचे निवासस्थान" },
+      "address": { "en": "Shevge Darna, Nashik", "mr": "शेवगेदारणा, नाशिक" },
+      "mapsQuery": "Shevge Darna, Nashik, Maharashtra",
+      "blurb": { "en": "Henna, songs and an evening with family.", "mr": "मेहंदीची नक्षी, गाणी आणि घरच्यांसोबतची संध्याकाळ." },
+      "accent": "#4F7A3A"
+    },
+    {
+      "id": "haldi",
+      "name": { "en": "Haldi", "mr": "हळद" },
+      "icon": "haldi",
+      "startISO": "2026-12-09T19:00:00+05:30",
+      "endISO": "2026-12-09T22:00:00+05:30",
+      "venue": { "en": "Upasana Lawns", "mr": "उपासना लॉन्स" },
+      "address": { "en": "Pimpalas (Ramache), Tal. Niphad", "mr": "पिंपळस (रामाचे), ता. निफाड" },
+      "mapsQuery": "Upasana Lawns, Pimpalas Ramache, Niphad, Nashik",
+      "mapsUrl": "https://maps.app.goo.gl/2XmfUT7sLAmZ2FaQ6",
+      "blurb": { "en": "Turmeric, laughter and blessings from the elders.", "mr": "हळदीचा रंग, हसू आणि वडीलधाऱ्यांचे आशीर्वाद." },
+      "accent": "#E0A800"
+    },
+    {
+      "id": "wedding",
+      "name": { "en": "Wedding", "mr": "शुभविवाह" },
+      "icon": "wedding",
+      "startISO": "2026-12-10T12:36:00+05:30",
+      "endISO": "2026-12-10T16:00:00+05:30",
+      "venue": { "en": "Upasana Lawns", "mr": "उपासना लॉन्स" },
+      "address": { "en": "Pimpalas (Ramache), Tal. Niphad", "mr": "पिंपळस (रामाचे), ता. निफाड" },
+      "mapsQuery": "Upasana Lawns, Pimpalas Ramache, Niphad, Nashik",
+      "mapsUrl": "https://maps.app.goo.gl/2XmfUT7sLAmZ2FaQ6",
+      "blurb": { "en": "Join us at the muhurat to shower akshata on the couple.", "mr": "शुभमुहूर्तावर वधू-वरांवर अक्षता टाकण्यासाठी अवश्य यावे." },
+      "accent": "#8B1A2B"
+    }
+  ],
+
+  "venue": {
+    "name": { "en": "Upasana Lawns", "mr": "उपासना लॉन्स" },
+    "address": {
+      "en": "Chhatrapati Sambhajinagar – Nashik Highway, Pimpalas (Ramache), Tal. Niphad, Dist. Nashik",
+      "mr": "छत्रपती संभाजीनगर – नाशिक हायवे, पिंपळस (रामाचे), ता. निफाड, जि. नाशिक"
+    },
+    "mapsQuery": "Upasana Lawns, Pimpalas Ramache, Niphad, Nashik",
+    "mapsUrl": "https://maps.app.goo.gl/2XmfUT7sLAmZ2FaQ6",
+    "photo": ""
+  },
+
+  "story": [
+    { "photo": "/images/story-1.jpg" },
+    { "photo": "/images/story-2.jpg" },
+    { "photo": "/images/story-3.jpg" },
+    { "photo": "/images/story-4.jpg" },
+    { "photo": "/images/story-5.jpg" },
+    { "photo": "/images/story-6.jpg" },
+    { "photo": "/images/story-7.jpg" },
+    { "photo": "/images/story-8.jpg" }
+  ],
+
+  "images": {
+    "cover": "/images/cover.jpg",
+    "ogImage": "/og.jpg"
+  },
+
+  "music": {
+    "src": "/music/bg.mp3",
+    "enabled": true
+  },
+
+  "rsvp": {
+    "enabled": true,
+    "whatsapp": "919900000000",
+    "phone": "+91 99000 00000",
+    "byDate": { "en": "Kindly let us know by 7 December", "mr": "कृपया ७ डिसेंबरपर्यंत कळवावे" },
+    "message": {
+      "en": "Namaste! I/we will attend Ankush & Akanksha's wedding. Name: ___ Guests: ___",
+      "mr": "नमस्कार! अंकुश व आकांक्षा यांच्या विवाहास मी/आम्ही उपस्थित राहणार आहोत. नाव: ___ एकूण व्यक्ती: ___"
+    }
+  },
+
+  "contacts": [
+    {
+      "name": { "en": "Kasar family", "mr": "कासार परिवार" },
+      "relation": { "en": "Groom's side · Shevge Darna", "mr": "वरपक्ष · शेवगेदारणा" },
+      "phone": "+91 99000 11111"
+    },
+    {
+      "name": { "en": "Holkar family", "mr": "होळकर परिवार" },
+      "relation": { "en": "Bride's side · Lasalgaon", "mr": "वधूपक्ष · लासलगांव" },
+      "phone": "+91 99000 22222"
+    }
+  ],
+
+  "closing": {
+    "complimentsLabel": { "en": "With warm regards", "mr": "निमंत्रक" },
+    "complimentsNames": { "en": "The Kasar Family", "mr": "समस्त कासार परिवार" },
+    "line": { "en": "Your presence is our joy.", "mr": "आपली उपस्थिती हाच आमचा आनंद." }
+  },
+
+  "brand": {
+    "name": "Vivah Sandesh",
+    "credit": { "en": "Made with love by Vivah Sandesh", "mr": "विवाह संदेश यांनी प्रेमाने साकारले" },
+    "instagram": "https://www.instagram.com/vivahsandesh/",
+    "ctaText": { "en": "Get your own digital invitation", "mr": "आपले डिजिटल निमंत्रण बनवा" },
+    "ctaUrl": "https://www.instagram.com/vivahsandesh/"
+  },
+
+  "theme": {
+    "maroon": "#5A0F1E",
+    "gold": "#C9A14A",
+    "ivory": "#FFF8EE",
+    "rose": "#F3D9D3",
+    "text": "#2B1A16",
+    "marigold": "#F29F05",
+    "leaf": "#4F7A3A"
+  },
+
+  "ui": {
+    "youAreInvited": { "en": "You are invited", "mr": "सस्नेह निमंत्रण" },
+    "tapToOpen": { "en": "Tap to open", "mr": "उघडा" },
+    "openInvitation": { "en": "Open the invitation", "mr": "निमंत्रण उघडा" },
+    "weds": { "en": "&", "mr": "व" },
+    "and": { "en": "&", "mr": "आणि" },
+    "scroll": { "en": "Scroll down", "mr": "खाली सरकवा" },
+    "sonOf": { "en": "Eldest son of", "mr": "ज्येष्ठ चिरंजीव" },
+    "daughterOf": { "en": "Eldest daughter of", "mr": "ज्येष्ठ कन्या" },
+    "saveTheDate": { "en": "Save the date", "mr": "शुभ दिनांक" },
+    "scratchHint": { "en": "Rub the golden seal to see the date", "mr": "तारीख पाहण्यासाठी सोनेरी मुद्रेवर बोट फिरवा" },
+    "tapToReveal": { "en": "Tap to reveal", "mr": "तारीख पाहा" },
+    "countdownTo": { "en": "Counting down to", "mr": "सोहळ्याला उरलेला वेळ" },
+    "days": { "en": "Days", "mr": "दिवस" },
+    "hours": { "en": "Hours", "mr": "तास" },
+    "minutes": { "en": "Minutes", "mr": "मिनिटे" },
+    "seconds": { "en": "Seconds", "mr": "सेकंद" },
+    "today": { "en": "It's the wedding day!", "mr": "आज शुभविवाह!" },
+    "todayLine": { "en": "The celebrations have begun. We look forward to seeing you.", "mr": "सोहळा सुरू झाला आहे, आपली वाट पाहत आहोत." },
+    "thankYou": { "en": "Thank you for being part of our celebrations.", "mr": "आमच्या आनंदात सहभागी झाल्याबद्दल मनःपूर्वक धन्यवाद." },
+    "events": { "en": "Events", "mr": "कार्यक्रम" },
+    "eventsIntro": { "en": "Three days, three celebrations", "mr": "तीन दिवस, तीन सोहळे" },
+    "dressCode": { "en": "Dress code", "mr": "पेहराव" },
+    "getDirections": { "en": "Get directions", "mr": "मार्ग पाहा" },
+    "addToCalendar": { "en": "Add to calendar", "mr": "कॅलेंडरमध्ये जोडा" },
+    "googleCalendar": { "en": "Google Calendar", "mr": "गूगल कॅलेंडर" },
+    "appleCalendar": { "en": "Apple / Outlook (.ics)", "mr": "ॲपल / आउटलुक (.ics)" },
+    "venue": { "en": "Venue", "mr": "विवाहस्थळ" },
+    "venueIntro": { "en": "How to reach", "mr": "कसे पोहोचाल" },
+    "mapTitle": { "en": "Map of the venue", "mr": "विवाहस्थळाचा नकाशा" },
+    "ourStory": { "en": "A few moments", "mr": "आमचे काही क्षण" },
+    "cardTitle": { "en": "Invitation card", "mr": "निमंत्रण पत्रिका" },
+    "cardIntro": { "en": "Tap the card to see it full size", "mr": "मोठी पाहण्यासाठी पत्रिकेवर स्पर्श करा" },
+    "cardAlt": { "en": "Wedding invitation card of Ankush and Akanksha", "mr": "अंकुश व आकांक्षा यांची लग्नपत्रिका" },
+    "rsvp": { "en": "RSVP", "mr": "उपस्थिती" },
+    "rsvpTitle": { "en": "Kindly confirm your presence", "mr": "आपली उपस्थिती कळवा" },
+    "rsvpWhatsapp": { "en": "Reply on WhatsApp", "mr": "व्हॉट्सॲपवर कळवा" },
+    "call": { "en": "Call", "mr": "कॉल करा" },
+    "whatsapp": { "en": "WhatsApp", "mr": "व्हॉट्सॲप" },
+    "blessingsTitle": { "en": "Blessings", "mr": "शुभाशीर्वाद" },
+    "blessingsIntro": { "en": "Send the couple your blessings with a shower of flowers", "mr": "पुष्पवृष्टी करून वधू-वरांना शुभाशीर्वाद द्या" },
+    "showerBlessings": { "en": "Send blessings", "mr": "आशीर्वाद द्या" },
+    "blessingsThanks": { "en": "Thank you for your blessings.", "mr": "आपल्या आशीर्वादाबद्दल धन्यवाद." },
+    "contactUs": { "en": "For any help", "mr": "संपर्क" },
+    "liveToday": { "en": "Wedding today", "mr": "आज शुभविवाह" },
+    "directions": { "en": "Directions", "mr": "मार्ग" },
+    "music": { "en": "Music", "mr": "संगीत" },
+    "playMusic": { "en": "Play music", "mr": "संगीत सुरू करा" },
+    "pauseMusic": { "en": "Pause music", "mr": "संगीत थांबवा" },
+    "language": { "en": "Language", "mr": "भाषा" },
+    "close": { "en": "Close", "mr": "बंद करा" },
+    "previous": { "en": "Previous photo", "mr": "मागील फोटो" },
+    "next": { "en": "Next photo", "mr": "पुढील फोटो" },
+    "viewPhoto": { "en": "View photo", "mr": "फोटो पाहा" },
+    "photo": { "en": "Ankush and Akanksha", "mr": "अंकुश आणि आकांक्षा" },
+    "instagram": { "en": "Follow us on Instagram", "mr": "इंस्टाग्रामवर फॉलो करा" },
+    "testClock": { "en": "Test time", "mr": "चाचणी वेळ" },
+    "timeWordsMr": { "morning": "सकाळी", "afternoon": "दुपारी", "evening": "सायंकाळी", "night": "रात्री", "suffix": "वा." }
+  }
+}
