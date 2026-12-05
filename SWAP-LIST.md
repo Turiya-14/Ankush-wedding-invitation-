@@ -68,7 +68,7 @@ Optional keys that are not in the file now, but work if added: `couple.hashtag` 
 | `meta.ogImage` | /og.jpg | Path of the share card in /public. Keep "/og.jpg" and just replace the file. |
 | `meta.themeColor` | #5A0F1E | Android browser toolbar colour (hex). Usually the same as theme.maroon. |
 | `meta.defaultLang` | mr | "mr" or "en": language on a guest's first visit. Their choice is then remembered. |
-| `meta.siteUrl` | https://ankush.vivahsandesh.com | Final live URL, https, no trailing slash (e.g. https://name.vivahsandesh.com). Used for the absolute og:image URL, canonical link and calendar entries. |
+| `meta.siteUrl` | https://ankush-akanksha.vivahsandesh.com | Final live URL, https, no trailing slash (e.g. https://name.vivahsandesh.com). Used for the absolute og:image URL, canonical link and calendar entries. |
 
 ### Couple
 

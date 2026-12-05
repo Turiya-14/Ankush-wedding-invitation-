@@ -99,21 +99,26 @@ Set `"rsvp": { "enabled": false, … }`. The RSVP section and its bottom-bar but
 
 `npm run build` produces a static `dist/` folder.
 
-**Before deploying, set `meta.siteUrl`** to the final address (e.g. `https://ankush.vivahsandesh.com`). The share image URL in the link preview is built from it.
+**Before deploying, set `meta.siteUrl`** to the final address. For this site it is `https://ankush-akanksha.vivahsandesh.com`. The share image URL in the link preview is built from it. A subdomain may only contain letters, digits and hyphens (no `&` or spaces).
+
+### Cloudflare Pages (used for this site)
+
+1. Workers & Pages → Create → Pages → **Import an existing Git repository** → pick this repo. Framework preset **None**, build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION` = `22`. Every push to `main` then redeploys.
+2. **Custom subdomain:** the project's **Custom domains** tab → add `ankush-akanksha.vivahsandesh.com` first. The DNS for vivahsandesh.com is on the web host (nameservers `ns1/ns2.bh-74.webhostbox.net`), so then add a **CNAME** there (cPanel → Zone Editor): name `ankush-akanksha`, target `<project>.pages.dev`. If the domain's DNS is ever moved to Cloudflare, step 2 becomes one click. HTTPS is automatic.
 
 ### Vercel
 
 1. Push the project to GitHub/GitLab, then **Add New → Project** in Vercel and import it. The framework preset is **Vite**: build `npm run build`, output `dist` (already in `vercel.json`).
-2. **Custom subdomain:** Project → Settings → Domains → add `ankush.vivahsandesh.com`. At your DNS provider, add a **CNAME** record `ankush` → `cname.vercel-dns.com`. HTTPS is automatic.
+2. **Custom subdomain:** Project → Settings → Domains → add `ankush-akanksha.vivahsandesh.com`. At your DNS provider, add a **CNAME** record `ankush-akanksha` → `cname.vercel-dns.com`. HTTPS is automatic.
 
 Or deploy from the terminal: `npx vercel` (preview), then `npx vercel --prod`.
 
 ### Netlify
 
 1. **Add new site → Import an existing project**. `netlify.toml` already sets build `npm run build` and publish `dist`. Or drag the `dist/` folder onto app.netlify.com/drop.
-2. **Custom subdomain:** Site configuration → Domain management → Add a domain → `ankush.vivahsandesh.com`. At your DNS provider, add a **CNAME** `ankush` → `<your-site>.netlify.app`. HTTPS is automatic.
+2. **Custom subdomain:** Site configuration → Domain management → Add a domain → `ankush-akanksha.vivahsandesh.com`. At your DNS provider, add a **CNAME** `ankush-akanksha` → `<your-site>.netlify.app`. HTTPS is automatic.
 
-Both configs cache hashed `/assets/*` files for a year and photos for a day.
+The Vercel and Netlify configs cache hashed `/assets/*` files for a year and photos for a day.
 
 ## Testing link previews (WhatsApp / CPaaS)
 
