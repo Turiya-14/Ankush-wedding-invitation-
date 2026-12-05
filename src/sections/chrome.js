@@ -31,9 +31,9 @@ export function renderChrome() {
   </button>
 
   <div class="lang-toggle" role="group" data-t-attr="aria-label:ui.language">
-    <button type="button" class="lang-btn" data-lang="mr" lang="mr">मराठी</button>
-    <span class="lang-sep" aria-hidden="true">|</span>
     <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <button type="button" class="lang-btn" data-lang="mr" lang="mr">मराठी</button>
   </div>
 
   <nav class="bottom-bar" inert>

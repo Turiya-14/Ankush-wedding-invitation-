@@ -5,15 +5,14 @@ import { esc, $, $$, reducedMotion } from '../lib/util.js';
 import { refreshMotion } from '../lib/motion.js';
 import { sectionHead } from './common.js';
 
-/** Vertical scroll per pixel of sideways travel (below 1: the photos glide a little faster than the page). */
-const PACE = 0.8;
+/** Vertical scroll per pixel of sideways travel (0.5: the photos glide twice as far as the page scrolls). */
+const PACE = 0.5;
 
 /**
  * Photo gallery. The section is a tall scroll runway with a sticky frame inside it; while the
- * frame is held on screen, scrolling down slides the photo strip to the left (one transform on
- * the strip, driven by the scroll position). With reduced motion it is a plain swipeable row.
- * Tapping a photo opens it full screen; there, swipe sideways (or use the arrow keys) to move
- * between photos, swipe down or tap outside to close.
+ * frame is held on screen, scrolling down slides the photo strip to the left. With reduced motion
+ * it is a plain swipeable row. Tapping a photo opens it full screen; there, swipe sideways (or use
+ * the arrow keys) to move between photos, swipe down or tap outside to close.
  */
 export function renderStory() {
   const items = content.story || [];
@@ -46,34 +45,64 @@ export function renderStory() {
   </section>`;
 }
 
-/** Scroll-driven sideways travel of the strip. */
+/**
+ * Scroll-driven sideways travel of the strip.
+ *
+ * Where the browser supports scroll-driven animations (Chrome/Edge/Samsung Internet, Safari 26+),
+ * the strip and the photos are animated by a ViewTimeline of the section: the browser moves them
+ * in step with the scroll itself, on the compositor, with no JavaScript per frame and no repaint,
+ * so the glide cannot fall behind the finger. The photo nearest the middle is full size, its
+ * neighbours a touch smaller and softer.
+ *
+ * Elsewhere a scroll listener moves the strip (one transform, no per-photo effect, so nothing
+ * has to be repainted while it glides).
+ */
 function initGlide(section) {
   const pin = $('.story-pin', section);
   const strip = $('.story-strip', section);
   const track = $('.story-track', section);
   const cards = $$('.story-card', section);
+  const scrollDriven = typeof window.ViewTimeline === 'function';
   section.classList.add('is-glide');
 
   let travel = 0; // px the strip moves, start to end
   let runway = 0; // px of page scroll that drives it
-  let centres = []; // each card's centre, in strip coordinates
-  let unit = 1; // card width + gap
-  let frame = 0;
 
+  /* ---- scroll-driven animations ---- */
+  let anims = [];
+  let built = '';
+  const build = (width) => {
+    const centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+    const unit = cards.length > 1 ? centres[1] - centres[0] : width;
+    const key = `${travel}|${width}|${centres.join(',')}`;
+    if (key === built) return;
+    built = key;
+    anims.forEach((a) => a.cancel());
+    anims = [];
+    if (!travel) return;
+    // progress 0 → 1 while the sticky frame is held: section top at the screen top → section bottom at the screen bottom
+    const opts = { timeline: new ViewTimeline({ subject: section, axis: 'block' }), rangeStart: 'contain 0%', rangeEnd: 'contain 100%', fill: 'both', easing: 'linear' };
+    anims.push(track.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-travel}px,0,0)` }], opts));
+    // photo i is centred at progress at[i]; its size and brightness fall off over one photo's width either side
+    const u = unit / travel;
+    cards.forEach((c, i) => {
+      const at = (centres[i] - width / 2) / travel;
+      const offsets = [...new Set([0, at - u, at, at + u, 1].map((o) => Math.min(1, Math.max(0, Math.round(o * 1e4) / 1e4))))].sort((a, b) => a - b);
+      const frames = offsets.map((offset) => {
+        const d = Math.min(1, Math.abs(offset - at) / u);
+        return { offset, transform: `scale(${(1 - 0.07 * d).toFixed(3)})`, opacity: +(1 - 0.3 * d).toFixed(3) };
+      });
+      anims.push(c.animate(frames, opts));
+    });
+  };
+
+  /* ---- fallback: scroll listener ---- */
+  let frame = 0;
   const paint = () => {
     frame = 0;
     if (!runway) return;
-    const top = section.getBoundingClientRect().top;
-    const p = Math.min(1, Math.max(0, -top / runway));
-    const x = -p * travel;
-    track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-    // the photo nearest the middle is full size, its neighbours a touch smaller and softer
-    const mid = strip.clientWidth / 2 - x;
-    cards.forEach((c, i) => {
-      const d = Math.min(1, Math.abs(centres[i] - mid) / unit);
-      c.style.transform = `scale(${(1 - 0.07 * d).toFixed(3)})`;
-      c.style.opacity = (1 - 0.3 * d).toFixed(3);
-    });
+    const p = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / runway));
+    track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
   };
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(paint);
@@ -84,26 +113,26 @@ function initGlide(section) {
     if (!width || !track.scrollWidth) return; // not rendered yet (progressive rendering)
     travel = Math.max(0, track.scrollWidth - width);
     runway = Math.round(travel * PACE);
-    centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
-    unit = cards.length > 1 ? centres[1] - centres[0] : 1;
     const height = `${pin.offsetHeight + runway}px`;
     if (section.style.height !== height) {
       section.style.height = height;
       refreshMotion(); // sections below moved: the scroll-scrubbed motion re-measures
     }
-    paint();
+    if (scrollDriven) build(width);
+    else paint();
   };
   new ResizeObserver(measure).observe(pin);
   new ResizeObserver(measure).observe(track);
   document.addEventListener('sections:rendered', measure); // a jump rendered everything at once
 
-  // Listen to scroll only while the gallery is near the screen; start loading the photos
-  // just before it arrives (lazy loading cannot see photos waiting off to the side).
+  // Start loading the photos just before the gallery arrives (lazy loading cannot see photos
+  // waiting off to the side); without scroll-driven animations, listen to scroll only meanwhile.
   let listening = false;
   new IntersectionObserver(
     ([e]) => {
       if (e.isIntersecting) {
         $$('img', track).forEach((img) => (img.loading = 'eager'));
+        if (scrollDriven) return;
         if (!listening) window.addEventListener('scroll', queue, { passive: true });
         listening = true;
         queue();

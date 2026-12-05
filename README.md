@@ -1,6 +1,6 @@
 # Vivah Sandesh · Digital Wedding Invitation
 
-A premium, mobile-first wedding invitation microsite: carved palace-door opening with a wax seal, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual (मराठी / English, Marathi first) and fully static: no backend, no database, no API keys.
+A premium, mobile-first wedding invitation microsite: carved palace-door opening with a wax seal, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual: it opens in Marathi, and the switch in the corner (EN | मराठी) changes the language and fully static: no backend, no database, no API keys.
 
 This copy is set up for **Ankush & Akanksha** (Upasana Lawns, Niphad, 10 December 2026). Numbers and a few details are still placeholders: see the top of [SWAP-LIST.md](SWAP-LIST.md).
 
@@ -21,7 +21,7 @@ npm run preview    # serve dist/ locally at http://localhost:4173
 
 ```
 src/content.json        ← ALL names, dates, text, colours, links and asset paths
-public/images/          ← cover photo and gallery photos (story-N.jpg)
+public/images/          ← gallery photos (story-N.jpg); the cover uses story-6.jpg (images.cover)
 public/og.jpg           ← WhatsApp / social share card (1200 × 630)
 public/music/bg.mp3     ← background music (0:28–2:00 of the song, looped)
 source-assets/          ← originals that are NOT deployed and NOT in git (printed invitation cards, photos taken out of the gallery)
@@ -47,7 +47,7 @@ Edit `src/content.json`. Every visible string has an `en` (English) and an `mr` 
 - **Dates** are ISO 8601 with the India offset: `"2026-12-10T12:36:00+05:30"`.
 - **Events** is an array: add, remove or reorder items (there are three now: Mehndi, Haldi, Wedding). `icon` can be `haldi`, `mehndi`, `sangeet`, `baraat`, `wedding`, `reception` or `kalash`. Only the start time is shown; add `"showEnd": true` to show the end time too. `blurb` is an optional one-line description.
 - **Directions:** `mapsUrl` (an exact Google Maps link) wins over `mapsQuery` (a search), for the venue and for each event. The map embed always uses `mapsQuery`.
-- **Story** is the photo gallery: any number of `{ "photo": "…" }` items, no captions. While it is on screen the page holds it in place and scrolling down slides the photos to the left (`sections/story.js`; `PACE` sets how fast). With reduced motion it is a normal swipeable row. Tapping a photo opens it full screen. **Contacts** take any number of items.
+- **Story** is the photo gallery: any number of `{ "photo": "…" }` items, no captions. While it is on screen the page holds it in place and scrolling down slides the photos to the left (`sections/story.js`; `PACE` sets how fast: 0.5 means the photos travel twice as far as the page scrolls). Where the browser supports scroll-driven animations (Chrome, Edge, Samsung Internet, Safari 26+) the browser itself moves the strip in step with the scroll, so it does not lag; other browsers use a scroll listener. With reduced motion it is a normal swipeable row. Tapping a photo opens it full screen. **Contacts** take any number of items.
 - **Invitation card (optional, off for this couple):** add `"card": { "image": { "mr": { "src", "width", "height" }, "en": { … } } }` to show the printed card in its own section, swapped with the language. Without the `card` key there is no section.
 - **Venue photo** is optional: with `venue.photo` empty, the venue section shows the name, address, map and directions only.
 - The language a guest sees first is `meta.defaultLang` (`"mr"` or `"en"`). Their choice is remembered on their phone.
@@ -101,7 +101,9 @@ Set `"rsvp": { "enabled": false, … }`. The RSVP section and its bottom-bar but
 
 **Before deploying, set `meta.siteUrl`** to the final address. For this site it is `https://ankush-akanksha.vivahsandesh.com`. The share image URL in the link preview is built from it. A subdomain may only contain letters, digits and hyphens (no `&` or spaces).
 
-### Cloudflare Pages (used for this site)
+The live site is on **Vercel** (`https://ankush-wedding-invitation.vercel.app`), connected to the GitHub repo: every push to `main` redeploys it. The Cloudflare Pages project below was set up earlier and is not the one in use.
+
+### Cloudflare Pages
 
 The site is the Pages project **`ankush-akanksha`** (`https://ankush-akanksha.pages.dev`). It is uploaded from this computer, not built from GitHub, so a push to GitHub does **not** change the live site. To publish a change:
 

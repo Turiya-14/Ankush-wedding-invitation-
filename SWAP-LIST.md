@@ -33,7 +33,7 @@ The printed invitation cards are kept in `source-assets/cards/` and are not on t
 
 | File | Size (px) | Orientation | Notes |
 |---|---|---|---|
-| `public/images/cover.jpg` | 1200 × 1500 | Portrait 4:5 | Couple photo in the gold arch. Keep faces in the centre/upper-middle: the arch cuts the top corners. JPG under ~250 KB. Preloaded. Also used on the share card. |
+| `public/images/story-6.jpg` (cover) | 960 × 1200 or larger | Portrait 4:5 | The cover photo in the gold arch is gallery photo 6 (`images.cover` points at it, so guests download it once). Keep faces in the centre/upper-middle: the arch cuts the top corners. The earlier cover photo is kept in `source-assets/removed-photos/cover-old.jpg`; the share image `og.jpg` still shows it. |
 | `public/images/story-1.jpg` … `story-8.jpg` | 960 × 1200 | Portrait 4:5 | Photo gallery, one file per `story` item (add or remove items and files together). JPG under ~150 KB each. No captions. Photos taken out are kept in `source-assets/removed-photos/`. |
 | `public/images/venue.jpg` | 1200 × 800 | Landscape 3:2 | Optional. Only used if `venue.photo` is set (it is empty now, so there is no venue photo block). |
 | `public/og.jpg` | 1200 × 630 | Landscape 1.91:1 | WhatsApp / social share card. Keep it under 300 KB (WhatsApp skips big images). Keep key content in the centre 630 × 630, because WhatsApp sometimes crops to a square. Regenerate with `npm run assets -- og` (English only: the generator cannot draw Devanagari). |
@@ -199,7 +199,7 @@ Optional keys that are not in the file now, but work if added: `couple.hashtag` 
 
 | Key path | Current value | What it is |
 |---|---|---|
-| `images.cover` | /images/cover.jpg | Cover photo path (preloaded for speed; also used on the share card). |
+| `images.cover` | /images/story-6.jpg | Cover photo path (preloaded for speed). Currently gallery photo 6. |
 | `images.ogImage` | /og.jpg | Same as meta.ogImage (kept for reference). |
 
 ### Music
