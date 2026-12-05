@@ -98,11 +98,11 @@ export function initChrome() {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const target = $(a.getAttribute('href'));
-      const go = () => target?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      if (!hasPending()) return go();
+      if (!target) return;
+      if (!hasPending()) return jumpTo(target);
       flushPending();
       // (fallback timer in case the motion chunk cannot load, e.g. offline)
-      Promise.race([motionReady(), new Promise((r) => setTimeout(r, 1500))]).then(go);
+      Promise.race([motionReady(), new Promise((r) => setTimeout(r, 1500))]).then(() => jumpTo(target));
     })
   );
   const targets = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
@@ -119,6 +119,45 @@ export function initChrome() {
     );
     targets.forEach((t) => io.observe(t));
   }
+}
+
+/**
+ * Scrolls to a section, then checks that it arrived: on a slow connection, photos and fonts that
+ * finish loading during a long smooth scroll can move the section or stop the scroll. It retries
+ * up to twice, and gives up as soon as the guest scrolls by hand.
+ */
+let jumpTimer = 0;
+let jumpStop = null;
+function jumpTo(target) {
+  const smooth = !reducedMotion();
+  let tries = 0;
+  const cancel = () => {
+    clearTimeout(jumpTimer);
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.removeEventListener(ev, cancel));
+    window.removeEventListener('scrollend', onEnd);
+    if (jumpStop === cancel) jumpStop = null;
+  };
+  const check = () => {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const off = target.getBoundingClientRect().top - margin;
+    if (Math.abs(off) > 8 && tries < 3) go();
+    else cancel();
+  };
+  const onEnd = () => {
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(check, 150);
+  };
+  const go = () => {
+    tries++;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(check, smooth ? 1600 : 120); // in case "scrollend" never comes
+  };
+  if (jumpStop) jumpStop(); // a new jump replaces one in progress
+  jumpStop = cancel;
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, cancel, { passive: true, once: true }));
+  window.addEventListener('scrollend', onEnd);
+  go();
 }
 
 export function showBottomBar() {

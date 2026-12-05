@@ -46,6 +46,8 @@ export const hasPending = () => queue.length > 0;
 export function flushPending() {
   if (!queue.length) return;
   while (queue.length) queue.shift().classList.remove('is-pending');
+  // sections that size themselves from layout (the gallery) do it now, before anyone scrolls
+  document.dispatchEvent(new Event('sections:rendered'));
   finish();
 }
 

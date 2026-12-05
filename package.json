@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "assets": "node scripts/generate-placeholders.mjs"
+    "assets": "node scripts/generate-placeholders.mjs",
+    "deploy": "npm run build && npx wrangler@4 pages deploy dist --project-name ankush-akanksha --branch main"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

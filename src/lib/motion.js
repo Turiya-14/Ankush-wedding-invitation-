@@ -59,6 +59,10 @@ export function initReveals() {
 export async function initMotion() {
   const { ScrollTrigger } = await import('gsap/ScrollTrigger');
   gsap.registerPlugin(ScrollTrigger);
+  // No automatic re-measure on "load": it resets the scroll position while measuring, which stops
+  // a smooth jump that is under way (photos finish loading late on a real network). The safe
+  // refresh below listens for "load" itself and waits for any scroll to end.
+  ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,resize' });
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {

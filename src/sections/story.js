@@ -95,6 +95,7 @@ function initGlide(section) {
   };
   new ResizeObserver(measure).observe(pin);
   new ResizeObserver(measure).observe(track);
+  document.addEventListener('sections:rendered', measure); // a jump rendered everything at once
 
   // Listen to scroll only while the gallery is near the screen; start loading the photos
   // just before it arrives (lazy loading cannot see photos waiting off to the side).
