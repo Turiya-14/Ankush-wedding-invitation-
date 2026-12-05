@@ -67,7 +67,7 @@ Optional keys that are not in the file now, but work if added: `couple.hashtag` 
 | `meta.description` | ॥ शुभविवाह ॥ अंकुश व आकांक्षा · Thursday, 10 December 2026 · Upasana Lawns, Pimpalas (Ramache), Niphad | One-line link-preview text (WhatsApp). Names, date and venue. |
 | `meta.ogImage` | /og.jpg | Path of the share card in /public. Keep "/og.jpg" and just replace the file. |
 | `meta.themeColor` | #5A0F1E | Android browser toolbar colour (hex). Usually the same as theme.maroon. |
-| `meta.defaultLang` | mr | "mr" or "en": language on a guest's first visit. Their choice is then remembered. |
+| `meta.defaultLang` | en | "en" or "mr": the language every visit opens in. The EN \| मराठी switch changes it for that visit (not remembered). |
 | `meta.siteUrl` | https://ankush-akanksha.vivahsandesh.com | Final live URL, https, no trailing slash (e.g. https://name.vivahsandesh.com). Used for the absolute og:image URL, canonical link and calendar entries. |
 
 ### Couple

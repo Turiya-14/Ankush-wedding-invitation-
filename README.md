@@ -1,6 +1,6 @@
 # Vivah Sandesh · Digital Wedding Invitation
 
-A premium, mobile-first wedding invitation microsite: carved palace-door opening with a wax seal, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual: it opens in Marathi, and the switch in the corner (EN | मराठी) changes the language and fully static: no backend, no database, no API keys.
+A premium, mobile-first wedding invitation microsite: carved palace-door opening with a wax seal, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual (it opens in English; the EN | मराठी switch in the top-left corner changes it to Marathi) and fully static: no backend, no database, no API keys.
 
 This copy is set up for **Ankush & Akanksha** (Upasana Lawns, Niphad, 10 December 2026). Numbers and a few details are still placeholders: see the top of [SWAP-LIST.md](SWAP-LIST.md).
 
@@ -50,7 +50,7 @@ Edit `src/content.json`. Every visible string has an `en` (English) and an `mr` 
 - **Story** is the photo gallery: any number of `{ "photo": "…" }` items, no captions. While it is on screen the page holds it in place and scrolling down slides the photos to the left (`sections/story.js`; `PACE` sets how fast: 0.5 means the photos travel twice as far as the page scrolls). Where the browser supports scroll-driven animations (Chrome, Edge, Samsung Internet, Safari 26+) the browser itself moves the strip in step with the scroll, so it does not lag; other browsers use a scroll listener. With reduced motion it is a normal swipeable row. Tapping a photo opens it full screen. **Contacts** take any number of items.
 - **Invitation card (optional, off for this couple):** add `"card": { "image": { "mr": { "src", "width", "height" }, "en": { … } } }` to show the printed card in its own section, swapped with the language. Without the `card` key there is no section.
 - **Venue photo** is optional: with `venue.photo` empty, the venue section shows the name, address, map and directions only.
-- The language a guest sees first is `meta.defaultLang` (`"mr"` or `"en"`). Their choice is remembered on their phone.
+- Every visit opens in `meta.defaultLang` (`"en"` here; `"mr"` also works), the doors included. The EN | मराठी switch changes the language for that visit; the choice is not remembered, so the link always opens the same way.
 - In Marathi, times read like "दुपारी १२:३६ वा." (words in `ui.timeWordsMr`) and numbers use Devanagari digits.
 - The invocation, the couple's names and "शुभविवाह" always show in both scripts.
 

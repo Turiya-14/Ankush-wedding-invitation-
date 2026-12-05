@@ -598,6 +598,26 @@ html[lang='mr'] .sec-title {
   letter-spacing: 0.08em;
   color: var(--ivory);
 }
+/* The doors follow the language switch: the current language is the large line (and comes first on the button). */
+html[lang='en'] .gate-title {
+  flex-direction: column-reverse;
+}
+html[lang='en'] .gate-en {
+  font-size: clamp(1.9rem, 8.5vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--gold-light);
+}
+html[lang='en'] .gate-mr {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ivory);
+}
+html[lang='en'] .gate-btn {
+  flex-direction: row-reverse;
+}
 
 .seal {
   position: absolute;
@@ -741,6 +761,9 @@ html[lang='mr'] .sec-title {
     top: 5%;
   }
   .gate-mr {
+    font-size: 1.6rem;
+  }
+  html[lang='en'] .gate-en {
     font-size: 1.6rem;
   }
   .seal {

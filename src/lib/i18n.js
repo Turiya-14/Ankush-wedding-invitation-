@@ -8,21 +8,12 @@ import content from '../content.json';
  *   data-t="ui.events"                    -> textContent
  *   data-t-attr="aria-label:ui.close"     -> attributes (several separated by ";")
  */
-const STORAGE_KEY = 'vivah-sandesh-lang';
 const LANGS = ['mr', 'en'];
 const listeners = new Set();
 
-function initialLang() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (LANGS.includes(saved)) return saved;
-  } catch {
-    /* storage blocked (private mode): fall back to default */
-  }
-  return LANGS.includes(content.meta?.defaultLang) ? content.meta.defaultLang : 'en';
-}
-
-let lang = initialLang();
+// Every visit opens in meta.defaultLang (English); the switch in the corner changes the language
+// for that visit. The choice is not remembered, so the link always opens the same way.
+let lang = LANGS.includes(content.meta?.defaultLang) ? content.meta.defaultLang : 'en';
 
 export const getLang = () => lang;
 
@@ -66,11 +57,6 @@ export function onLang(fn) {
 export function setLang(next) {
   if (!LANGS.includes(next) || next === lang) return;
   lang = next;
-  try {
-    localStorage.setItem(STORAGE_KEY, next);
-  } catch {
-    /* ignore */
-  }
   syncDocumentLang();
   applyDom();
   listeners.forEach((fn) => fn(lang));
