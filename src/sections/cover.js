@@ -47,7 +47,7 @@ export function renderCover() {
 }
 
 export function initCover() {
-  const img = $('.arch-photo img');
+  const img = $('.cover .arch-photo img');
   onLang((l) => {
     img.alt = coupleNames(l);
   });

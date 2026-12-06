@@ -82,7 +82,7 @@ Optional keys that are not in the file now, but work if added: `couple.hashtag` 
 | `couple.bride.mr` | आकांक्षा | First name in Marathi (Devanagari). |
 | `couple.bride.fullEn` | Akanksha | Name as printed in the invitation section in English (calendar too). |
 | `couple.bride.fullMr` | चि. सौ. कां. आकांक्षा | Name as printed in Marathi, with the honorific (चि. / चि. सौ. कां.). |
-| `couple.monogram` | A A | Initials separated by a space, e.g. "A A". Used on the wax seal, scratch seal, favicon, footer and touch icon. |
+| `couple.monogram` | A A | Initials separated by a space, e.g. "A A". Used on the wax seal on the opening card, scratch seal, favicon, footer and touch icon. |
 | `couple.city.en` | Niphad, Nashik | Town shown under the cover date and on the share card. |
 | `couple.city.mr` | निफाड, नाशिक | Town shown under the cover date and on the share card. |
 
@@ -199,7 +199,7 @@ Optional keys that are not in the file now, but work if added: `couple.hashtag` 
 
 | Key path | Current value | What it is |
 |---|---|---|
-| `images.cover` | /images/story-6.jpg | Cover photo path (preloaded for speed). Currently gallery photo 6. |
+| `images.cover` | /images/story-6.jpg | Cover photo path (preloaded for speed). Currently gallery photo 6. It is also the photo that slides out of the envelope when the opening card is tapped. |
 | `images.ogImage` | /og.jpg | Same as meta.ogImage (kept for reference). |
 
 ### Music

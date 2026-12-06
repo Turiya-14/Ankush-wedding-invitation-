@@ -66,10 +66,11 @@ export async function initMotion() {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // slow parallax on the cover photo + rotating mandala
+    // slow parallax on the cover photo + rotating mandala (it starts where the photo sits, so the
+    // photo the opening card has just set down does not jump)
     gsap.fromTo(
-      '.arch-photo img',
-      { yPercent: -4 },
+      '.cover .arch-photo img',
+      { yPercent: 0 },
       { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top top', end: 'bottom top', scrub: true } }
     );
     gsap.to('.cover-mandala', {
@@ -129,12 +130,13 @@ export async function initMotion() {
 }
 
 /** Cover entrance, played as the doors open (or immediately when the gate is skipped). */
-export function coverIntro(tl, at = 0) {
+/** `skipArch`: the opening card brings the cover photo in itself, so the arch frame is left alone. */
+export function coverIntro(tl, at = 0, { skipArch = false } = {}) {
   if (reducedMotion()) return;
   const intro = gsap.timeline();
   intro
     .fromTo('.cover .orn-toran', { yPercent: -70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.1, ease: 'power2.out' }, 0)
-    .fromTo('[data-cover]', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.95, stagger: 0.11, ease: 'power2.out' }, 0.1);
+    .fromTo(skipArch ? '[data-cover]:not(.arch-frame)' : '[data-cover]', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.95, stagger: 0.11, ease: 'power2.out' }, 0.1);
   tl.add(intro, at);
 }
 

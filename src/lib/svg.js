@@ -138,66 +138,41 @@ export function mandala(cls = '') {
 }
 
 /* ------------------------------------------------------------------ */
-/* gate: carved palace door + wax seal                                   */
+/* gate: the invitation card (front) and its envelope (back)            */
 /* ------------------------------------------------------------------ */
+/**
+ * Paint servers and clip shapes for the opening card. They live in the gate's own markup
+ * (written into index.html at build time), so the card paints before any JavaScript runs.
+ */
 export function gateDefs() {
   return `<svg class="svg-defs" width="0" height="0" ${A}>
     <defs>
-      <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" style="stop-color:var(--wood-dark)"/><stop offset=".55" style="stop-color:var(--wood)"/><stop offset="1" style="stop-color:var(--wood-dark)"/>
-      </linearGradient>
-      <linearGradient id="gGoldLine" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" style="stop-color:var(--gold-light)"/><stop offset=".5" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-light)"/>
-      </linearGradient>
-      <radialGradient id="gStud" cx=".35" cy=".35" r=".7">
-        <stop offset="0" style="stop-color:var(--gold-light)"/><stop offset=".6" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-deep)"/>
-      </radialGradient>
       <radialGradient id="gWax" cx=".4" cy=".35" r=".75">
         <stop offset="0" style="stop-color:var(--wax-light)"/><stop offset=".55" style="stop-color:var(--maroon)"/><stop offset="1" style="stop-color:var(--maroon-deep)"/>
       </radialGradient>
-      <pattern id="pGrain" width="9" height="1000" patternUnits="userSpaceOnUse">
-        <path d="M2 0 V1000" style="stroke:var(--wood-dark)" stroke-width=".8" opacity=".55"/>
-        <path d="M6.5 0 C7 300 5.5 600 6.5 1000" style="stroke:var(--wood-light)" stroke-width=".5" opacity=".35"/>
-      </pattern>
-      <pattern id="pJaali" width="24" height="24" patternUnits="userSpaceOnUse">
-        <path d="M12 1 L23 12 L12 23 L1 12Z" fill="none" style="stroke:var(--gold)" stroke-width="1"/>
-        <circle cx="12" cy="12" r="2.2" style="fill:var(--gold)"/>
-      </pattern>
+      <clipPath id="gPanelClip" clipPathUnits="objectBoundingBox">
+        <path d="M0 1 V0.2 C0 0.125 0.18 0.085 0.32 0.06 C0.42 0.042 0.48 0.022 0.5 0 C0.52 0.022 0.58 0.042 0.68 0.06 C0.82 0.085 1 0.125 1 0.2 V1Z"/>
+      </clipPath>
+      <clipPath id="gFlapClip" clipPathUnits="objectBoundingBox">
+        <path d="M0 0 H1 V0.55 C1 0.7 0.84 0.77 0.69 0.83 C0.58 0.875 0.52 0.92 0.5 1 C0.48 0.92 0.42 0.875 0.31 0.83 C0.16 0.77 0 0.7 0 0.55Z"/>
+      </clipPath>
     </defs>
   </svg>`;
 }
 
-export function doorSvg() {
-  const studs = [];
-  for (let x = 38; x <= 198; x += 20) studs.push([x, 316], [x, 686]);
-  for (let y = 60; y <= 940; y += 44) studs.push([227, y]);
-  return `<svg class="door-svg" viewBox="0 0 240 1000" preserveAspectRatio="xMaxYMid slice" ${A}>
-    <rect width="240" height="1000" fill="url(#gWood)"/>
-    <rect width="240" height="1000" fill="url(#pGrain)"/>
-    <g fill="none" stroke="url(#gGoldLine)" stroke-linejoin="round">
-      <rect x="10" y="12" width="222" height="976" stroke-width="3"/>
-      <rect x="19" y="21" width="204" height="958" stroke-width="1"/>
-      <path d="M34 296 V180 C34 128 78 100 118 60 C158 100 202 128 202 180 V296Z" stroke-width="2.4"/>
-      <path d="M45 284 V184 C45 138 84 112 118 78 C152 112 191 138 191 184 V284Z" stroke-width="1"/>
-      <circle cx="118" cy="200" r="36" stroke-width="1.6"/><circle cx="118" cy="200" r="26" stroke-width="1"/>
-      ${petalRing(118, 200, 12, 10, 15, 5.5)}
-      <rect x="34" y="330" width="168" height="340" stroke-width="2.4"/>
-      <rect x="45" y="341" width="146" height="318" stroke-width="1"/>
-      <circle cx="118" cy="500" r="60" stroke-width="1.8"/><circle cx="118" cy="500" r="50" stroke-width="1"/>
-      ${petalRing(118, 500, 16, 17, 31, 7.5)}
-      ${petalRing(118, 500, 28, 50, 8, 2.6)}
-      <path d="M45 341 L78 374 M191 341 L158 374 M45 659 L78 626 M191 659 L158 626" stroke-width="1"/>
-      <rect x="34" y="704" width="168" height="250" stroke-width="2.4"/>
-    </g>
-    <rect x="45" y="716" width="146" height="226" fill="url(#pJaali)" opacity=".55"/>
-    <rect x="45" y="716" width="146" height="226" fill="none" stroke="url(#gGoldLine)" stroke-width="1"/>
-    <g fill="url(#gGoldLine)"><circle cx="118" cy="500" r="10"/><circle cx="118" cy="200" r="5"/></g>
-    <g fill="url(#gStud)">${studs.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.4"/>`).join('')}</g>
-    <rect x="234" y="0" width="6" height="1000" fill="url(#gGoldLine)" opacity=".9"/>
-    <g fill="none" stroke="url(#gGoldLine)"><circle cx="204" cy="652" r="14" stroke-width="3"/></g>
-    <circle cx="204" cy="637" r="5" fill="url(#gStud)"/>
-  </svg>`;
-}
+/** A small gold lotus, printed on the envelope flap. */
+export const lotus = (cls = '') => `
+<svg class="${cls}" viewBox="0 0 80 50" ${A}>
+  <g fill="currentColor">
+    <path d="${petalD(22, 7)}" transform="translate(40 44) rotate(-62)" opacity=".7"/>
+    <path d="${petalD(22, 7)}" transform="translate(40 44) rotate(62)" opacity=".7"/>
+    <path d="${petalD(28, 8.5)}" transform="translate(40 44) rotate(-31)" opacity=".85"/>
+    <path d="${petalD(28, 8.5)}" transform="translate(40 44) rotate(31)" opacity=".85"/>
+    <path d="${petalD(33, 9.5)}" transform="translate(40 44)"/>
+    <circle cx="8" cy="45" r="1.6"/><circle cx="72" cy="45" r="1.6"/>
+  </g>
+  <path d="M14 45.5 H66" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+</svg>`;
 
 function waxBlob() {
   const pts = [];
@@ -216,7 +191,7 @@ function waxBlob() {
   return d + 'Z';
 }
 
-/** The wax seal on the gate: one piece (it lifts away whole when the doors open). */
+/** The wax seal printed on the front of the opening card: always one whole piece. */
 export function sealSvg(mono) {
   const parts = monogramParts(mono);
   const monoText =

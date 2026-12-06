@@ -1,6 +1,6 @@
 # Vivah Sandesh · Digital Wedding Invitation
 
-A premium, mobile-first wedding invitation microsite: carved palace-door opening with a wax seal, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual (it opens in English; the EN | मराठी switch in the top-left corner changes it to Marathi) and fully static: no backend, no database, no API keys.
+A premium, mobile-first wedding invitation microsite: an opening card that flips over to its envelope, lifts the flap and slides the cover photo out onto the page, scratch-to-reveal date, live countdown, events timeline, venue map, a photo gallery that glides sideways as you scroll, background music with a corner on/off button, WhatsApp RSVP and a petal shower of blessings. It is bilingual (it opens in English; the EN | मराठी switch in the top-left corner changes it to Marathi) and fully static: no backend, no database, no API keys.
 
 This copy is set up for **Ankush & Akanksha** (Upasana Lawns, Niphad, 10 December 2026). Numbers and a few details are still placeholders: see the top of [SWAP-LIST.md](SWAP-LIST.md).
 
@@ -50,7 +50,7 @@ Edit `src/content.json`. Every visible string has an `en` (English) and an `mr` 
 - **Story** is the photo gallery: any number of `{ "photo": "…" }` items, no captions. While it is on screen the page holds it in place and scrolling down slides the photos to the left (`sections/story.js`; `PACE` sets how fast: 0.5 means the photos travel twice as far as the page scrolls). Where the browser supports scroll-driven animations (Chrome, Edge, Samsung Internet, Safari 26+) the browser itself moves the strip in step with the scroll, so it does not lag; other browsers use a scroll listener. With reduced motion it is a normal swipeable row. Tapping a photo opens it full screen. **Contacts** take any number of items.
 - **Invitation card (optional, off for this couple):** add `"card": { "image": { "mr": { "src", "width", "height" }, "en": { … } } }` to show the printed card in its own section, swapped with the language. Without the `card` key there is no section.
 - **Venue photo** is optional: with `venue.photo` empty, the venue section shows the name, address, map and directions only.
-- Every visit opens in `meta.defaultLang` (`"en"` here; `"mr"` also works), the doors included. The EN | मराठी switch changes the language for that visit; the choice is not remembered, so the link always opens the same way.
+- Every visit opens in `meta.defaultLang` (`"en"` here; `"mr"` also works), the opening card included. The EN | मराठी switch changes the language for that visit; the choice is not remembered, so the link always opens the same way.
 - In Marathi, times read like "दुपारी १२:३६ वा." (words in `ui.timeWordsMr`) and numbers use Devanagari digits.
 - The invocation, the couple's names and "शुभविवाह" always show in both scripts.
 
@@ -157,11 +157,12 @@ Countdown logic, all in Asia/Kolkata time: it counts down to the next upcoming e
 
 How the page stays fast on mid-range phones:
 
-- **The gate paints before any JavaScript.** At build time the opening doors are written into `index.html` (from `content.json`) and the CSS is inlined, so the first paint needs one request. The script then wires up the button.
-- **Nothing behind the closed doors is painted.** The sections below the cover start with `content-visibility: hidden` and are switched on one at a time, in idle moments, after the doors open (`src/lib/progressive.js`). Jumping from the bottom bar renders anything still waiting first.
+- **The gate paints before any JavaScript.** At build time the opening card is written into `index.html` (from `content.json`) and the CSS is inlined, so the first paint needs one request. The script then wires up the button.
+- **Nothing behind the card is painted.** The page stays hidden until the card has flipped over and is still for a moment (the table still covers it then). The sections below the cover start with `content-visibility: hidden` and are switched on one at a time, in idle moments, after the card has gone (`src/lib/progressive.js`). Jumping from the bottom bar renders anything still waiting first.
 - **The gallery is one transform per frame.** It listens to scrolling only while it is near the screen and moves the whole strip with a single `translate3d`; its photos start loading just before it arrives.
 - **Scroll effects load late.** Entrance reveals use an IntersectionObserver plus CSS transitions. GSAP ScrollTrigger (parallax, the drawing timeline line) is a separate chunk, loaded once every section is rendered.
-- **Looping decorations are cheap.** The wax seal (which lifts away whole when the doors open), glow, button ring, music button ring and live dot animate only `transform`/`opacity`, which runs on the GPU. The marigold garlands and diya flames animate inside SVG, so they run only while on screen.
+- **The opening card only moves layers.** The card, its shadow, the envelope flap and the photo sit on their own layers from the start and the opening animates only `transform`/`opacity`; the flap's gold lining is drawn ahead and just switched on. The photo is measured just before it flies, so it lands exactly on the cover's arch frame at any screen size.
+- **Looping decorations are cheap.** The glint on the card, button ring, music button ring and live dot animate only `transform`/`opacity`, which runs on the GPU. The marigold garlands and diya flames animate inside SVG, so they run only while on screen.
 
 Measured with Lighthouse 12 (mobile, simulated throttling) on the production build with the real photos: Performance 99, Accessibility 100, Best Practices 100, SEO 100. That gives FCP 1.1 s, LCP 1.7 s, Total Blocking Time ~110 ms and CLS 0.007. Gallery photos load only when the guest scrolls near them, and the music only after the tap.
 
@@ -170,6 +171,6 @@ Measured with Lighthouse 12 (mobile, simulated throttling) on the production bui
 ## Browser support & quality notes
 
 - Mobile-first, tested at 360 / 390 / 430 px widths. iPhone Safari 16.4+ and Android Chrome. Larger screens show a centred 520 px column with a decorative surround.
-- Respects `prefers-reduced-motion` (no 3D doors, parallax or petals; content is shown instantly).
+- Respects `prefers-reduced-motion` (no card flip, parallax or petals; the card fades and content is shown instantly).
 - Real buttons, alt text, visible focus rings, `lang` switches with the language (`mr` / `en`), the page stays inert until the gate is opened, and the lightbox is a native `<dialog>`.
 - Images below the fold are lazy-loaded; the cover is preloaded; the Google Maps embed loads only when the guest scrolls near it.

@@ -136,12 +136,10 @@ if (skipGate) {
 } else {
   window.scrollTo(0, 0);
   initGate({
-    onOpen: () => {
-      // the page has been kept unpainted behind the closed doors
-      document.documentElement.classList.remove('is-gated');
-      playMusic();
-      gsap.delayedCall(0.85, () => petalShower({ duration: 3400, density: 1.5 }));
-    },
+    onOpen: playMusic,
+    // the page has been kept unpainted behind the card
+    onShowPage: () => document.documentElement.classList.remove('is-gated'),
+    onUnveil: () => petalShower({ duration: 3400, density: 1.5 }),
     onRevealed: revealPage,
     coverIntro,
   });
